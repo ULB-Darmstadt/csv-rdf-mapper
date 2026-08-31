@@ -95,7 +95,9 @@ import { InputData } from '@/inputdata';
                     })
                   }
                   else {
-                    newTripleStore.add(subject, prop.path, literal(row[header_index], prop.datatype))
+                    if (row[header_index] !== null && row[header_index] !== undefined && row[header_index] !== '') {
+                        newTripleStore.add(subject, prop.path, literal(row[header_index], prop.datatype))
+                    }
                   }
                 })
               }
